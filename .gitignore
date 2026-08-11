@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+.venv/
+venv/
+
+# Real Medicare bulk data — never commit. Multi-GB, and snapshots are
+# reproduced from a frozen manifest, not from version control.
+data/raw/
+data/processed/
+*.csv
+*.parquet
+!tests/**/*.csv
+
+# Local artifacts
+*.log
+.DS_Store
+out/
+
+# Engine OUTPUT about real, identifiable providers — never commit.
+# This repository publishes the method, not accusations against named parties.
+# An NPI resolves to a real person or organization through the public NPPES
+# registry, so a rendered dossier is a specific factual claim about someone.
+evidence_memo.html
+*_memo.html
+dossier*.html
+dossier*.md
+cohort.json

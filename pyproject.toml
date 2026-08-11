@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "marlow"
+version = "0.1.0"
+description = "DME/RPM Medicare fraud-network detection engine — public-data screening for defensible case dossiers"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary" }
+dependencies = [
+    "pandas>=2.2",
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+# Installed only when the Layer 3 graph work begins. Kept out of the default
+# tree deliberately (see README "Dependencies").
+graph = ["networkx>=3.2"]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+# Lets `pytest` run straight from a checkout with no install step.
+pythonpath = ["src"]
+testpaths = ["tests"]
